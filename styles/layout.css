@@ -1,0 +1,64 @@
+
+body{
+    background-image: url("../assets/space.png");
+    background-size: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Comic Sans MS Pixel';
+}
+header{
+    display: grid;
+    grid-template-columns: 192px 192px;
+    grid-template-rows: 192px;
+    gap: 10px;
+    background-color: red;
+    width: 1080px;
+    justify-content: center;
+}
+.header-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+#body-mask{
+    width: 100%;
+    height: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#astro-girl{
+    width: 96px;
+    height: 96px;
+    background: url(../assets/astro_girl_spritelist.png);
+    
+    
+    animation: astro-girl-anim;
+    animation-iteration-count: infinite;
+    animation-duration: 2.4s;
+    animation-timing-function: steps(23);
+    animation-delay: 0ms;
+    
+    transform: scaleX(2) scaleY(2);
+    transform-origin: center;
+}
+@keyframes astro-girl-anim{
+    from{
+        background-position: 0px 0px;
+    }
+    to{
+        background-position: -2208px 0px;
+    }
+}
+
+@media (max-width: 600px) {
+    header{
+         grid-template-columns: 100px 100px 100px;
+         grid-template-rows: 100px 100px 100px;
+    }
+}
