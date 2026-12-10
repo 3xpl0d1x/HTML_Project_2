@@ -8,10 +8,17 @@ body{
 }
 header{
     display: grid;
-    grid-template-columns: 192px 192px;
+    grid-template-columns: 192px 192px 192px;
     grid-template-rows: 192px;
-    gap: 10px;
-    background-color: red;
+    background-color:rgba(4, 13, 16, 0.8);
+    width: 80%;
+    justify-content: center;
+}
+main{
+    display: grid;
+    grid-template-columns: 300px 300px 300px;
+    grid-template-rows: 300px 300px 300px;
+    background-color:rgba(4, 13, 16, 0.8);
     width: 1080px;
     justify-content: center;
 }
@@ -33,32 +40,124 @@ header{
     align-items: center;
 }
 #astro-girl{
-    width: 96px;
-    height: 96px;
+    width: 192px;
+    height: 192px;
     background: url(../assets/astro_girl_spritelist.png);
+    background-repeat: no-repeat;
+    background-size: 4608px 192px;
     
-    
-    animation: astro-girl-anim;
+    animation: astro-girl;
     animation-iteration-count: infinite;
     animation-duration: 2.4s;
-    animation-timing-function: steps(23);
+    animation-timing-function: steps(24);
     animation-delay: 0ms;
-    
-    transform: scaleX(2) scaleY(2);
-    transform-origin: center;
 }
-@keyframes astro-girl-anim{
+#logo{
+    width: 100px;
+    height: 100px;
+    background: url(../assets/logo.png);
+    background-size: 100px 100px;
+    background-repeat: no-repeat;
+}
+#astro-ship{
+    width: 192px;
+    height: 192px;
+    background: url(../assets/astro_ship_spritelist.png);
+    background-size: 3456px 192px;
+    background-repeat: no-repeat;
+
+    animation: astro-ship-idle;
+    animation-iteration-count: infinite;
+    animation-duration: 2.4s;
+    animation-timing-function: steps(4);
+    animation-delay: 0ms;
+}
+#astro-ship:hover{
+    animation: astro-ship-attack;
+    animation-duration: 400ms;
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(10);
+    animation-delay: 100ms;
+}
+@keyframes astro-girl{
     from{
         background-position: 0px 0px;
     }
     to{
-        background-position: -2208px 0px;
+        background-position: -4608px 0px;
+    }
+}
+@keyframes astro-ship-idle{
+    from{
+        background-position: 0px 0px;
+    }
+    to{
+        background-position: -768px 0px;
     }
 }
 
-@media (max-width: 600px) {
-    header{
-         grid-template-columns: 100px 100px 100px;
-         grid-template-rows: 100px 100px 100px;
+@keyframes astro-ship-attack{
+    from{
+        background-position: -1536px 0px;
     }
+    to{
+        background-position: -3456px 0px;
+    }
+}
+
+
+
+
+@media (max-width: 768px){
+    header{
+        width: 100%;
+    }
+}
+@media (max-width: 640px){
+header{
+    grid-template-columns: 96px 96px 96px;
+    grid-template-rows: 96px;
+}
+#astro-girl{
+    width: 96px;
+    height: 96px;
+    background-size: 2304px 96px;
+}
+#logo{
+    width: 50px;
+    height: 50px;
+    background-size: 50px 50px;
+}
+#astro-ship{
+    width: 96px;
+    height: 96px;
+    background-size: 1728px 96px;
+}
+#astro-ship:hover{
+}
+@keyframes astro-girl{
+    from{
+        background-position: 0px 0px;
+    }
+    to{
+        background-position: -2304px 0px;
+    }
+}
+@keyframes astro-ship-idle{
+    from{
+        background-position: 0px 0px;
+    }
+    to{
+        background-position: -384px 0px;
+    }
+}
+
+@keyframes astro-ship-attack{
+    from{
+        background-position: -768px 0px;
+    }
+    to{
+        background-position: -1728px 0px;
+    }
+}
 }
