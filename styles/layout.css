@@ -1,163 +1,1118 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
-body{
+body {
+    margin: 0;
+    background-color: #050209;
     background-image: url("../assets/space.png");
-    background-size: 100%;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Comic Sans MS Pixel';
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    color: #FAF4C8;
+    font-family: 'Comic Sans MS Pixel', monospace;
+    line-height: 1.4;
 }
-header{
-    display: grid;
-    grid-template-columns: 192px 192px 192px;
-    grid-template-rows: 192px;
-    background-color:rgba(4, 13, 16, 0.8);
-    width: 80%;
-    justify-content: center;
-}
-main{
-    display: grid;
-    grid-template-columns: 300px 300px 300px;
-    grid-template-rows: 300px 300px 300px;
-    background-color:rgba(4, 13, 16, 0.8);
-    width: 1080px;
-    justify-content: center;
-}
-.header-container{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    background-color: rgba(0, 0, 0, 0.8);
-}
-#body-mask{
-    width: 100%;
-    height: auto;
-    background-color: rgba(0, 0, 0, 0.8);
 
+.poster {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px;
+    background-color: rgba(11, 5, 20, 0.9);
+    border: 8px solid #35E352;
+    box-shadow: 0 0 0 4px #09040E, 0 0 45px rgba(53, 227, 82, 0.25);
+}
+
+.top-bar {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
-#astro-girl{
-    width: 192px;
-    height: 192px;
-    background: url(../assets/astro_girl_spritelist.png);
-    background-repeat: no-repeat;
-    background-size: 4608px 192px;
-    
-    animation: astro-girl;
-    animation-iteration-count: infinite;
-    animation-duration: 2.4s;
-    animation-timing-function: steps(24);
-    animation-delay: 0ms;
+
+.fest-badge {
+    padding: 12px 16px;
+    background-color: #35E352;
+    color: #09040E;
+    font-size: 20px;
+    border: 3px solid #09040E;
+    box-shadow: 5px 5px 0 #000000;
+    transform: rotate(-2deg);
 }
-#logo{
+
+.promo {
+    position: relative;
+}
+
+.promo-btn {
+    display: block;
+    list-style: none;
+    padding: 10px 20px;
+    background-color: #ADE946;
+    color: #09040E;
+    font-size: 20px;
+    font-family: inherit;
+    border: 4px solid #09040E;
+    box-shadow: 5px 5px 0 #000000;
+    cursor: pointer;
+    user-select: none;
+    transform: rotate(4deg);
+}
+
+.promo-btn::-webkit-details-marker {
+    display: none;
+}
+
+.promo-btn:hover {
+    background-color: #FAF4C8;
+}
+
+.promo-body {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    width: 230px;
+    padding: 14px;
+    text-align: center;
+    background-color: #FAF4C8;
+    color: #09040E;
+    border: 4px solid #09040E;
+    box-shadow: 6px 6px 0 #000000;
+    z-index: 20;
+}
+
+.promo[open] .promo-body {
+    display: block;
+}
+
+.promo-code {
+    font-size: 34px;
+    color: #971937;
+}
+
+.promo-text {
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.title-wrap {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.kicker {
+    font-size: 22px;
+    color: #E2D3FF;
+    letter-spacing: 3px;
+}
+
+.title {
+    margin-top: 12px;
+    font-size: 118px;
+    line-height: 0.95;
+    letter-spacing: 4px;
+    color: #FAF4C8;
+    text-shadow: 6px 6px 0 #971937, 12px 12px 0 #000000;
+}
+
+.title span {
+    display: block;
+    color: #35E352;
+    animation: color-flash 3s ease-in-out infinite alternate;
+}
+
+@keyframes color-flash {
+    from { color: #35E352; }
+    to { color: #22C4C6; }
+}
+
+.spark-badge {
+    position: relative;
+    display: inline-block;
+    margin-top: 28px;
+    padding: 10px 28px;
+    background-color: #FC3D46;
+    color: #FAF4C8;
+    border: 4px solid #09040E;
+    box-shadow: 6px 6px 0 #000000;
+    font-size: 24px;
+    cursor: pointer;
+    transform: rotate(-3deg);
+    user-select: none;
+}
+
+.spark-badge:hover,
+.spark-badge:active {
+    background-color: #E2677A;
+}
+
+.spark {
+    position: absolute;
+    bottom: 100%;
+    color: #35E352;
+    font-size: 26px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sp1 { left: 10%; }
+.sp2 { left: 30%; animation-delay: -0.2s; }
+.sp3 { left: 50%; animation-delay: -0.4s; }
+.sp4 { left: 65%; animation-delay: -0.6s; }
+
+.spark-badge:hover .spark,
+.spark-badge:active .spark {
+    animation: fly-star 0.9s ease-out infinite;
+}
+
+@keyframes fly-star {
+    from { transform: translateY(10px) scale(0.5); opacity: 1; }
+    to { transform: translateY(-70px) scale(1.3); opacity: 0; }
+}
+
+.hero-link {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 28px;
+    background-color: transparent;
+    color: #35E352;
+    border: 3px solid #35E352;
+    box-shadow: 5px 5px 0 #000000;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.hero-link:hover {
+    background-color: #35E352;
+    color: #09040E;
+}
+
+.marquee {
+    margin-top: 32px;
+    padding: 10px 0;
+    overflow: hidden;
+    background-color: #35E352;
+    color: #09040E;
+    border: 4px solid #09040E;
+    box-shadow: 6px 6px 0 #000000;
+}
+
+.marquee-inner {
+    display: flex;
+    width: max-content;
+    animation: run-text 18s linear infinite;
+}
+
+.marquee-inner span {
+    white-space: nowrap;
+    font-size: 24px;
+    padding-right: 24px;
+}
+
+@keyframes run-text {
+    from { transform: translateX(0px); }
+    to { transform: translateX(-50%); }
+}
+
+.rack-hint {
+    margin-top: 30px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 18px;
+    color: #C4D4F6;
+}
+
+.scene {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tgl {
+    width: 340px;
+    background-color: #171022;
+    border: 4px solid #2F2B2F;
+    box-shadow: 5px 5px 0 #000000;
+}
+
+.tgl-disco { border-color: #AC7BDE; }
+.tgl-solo { border-color: #FC3D46; }
+.tgl-turbo { border-color: #22C4C6; }
+
+.tgl-btn {
+    display: block;
+    list-style: none;
+    padding: 14px 8px;
+    font-family: inherit;
+    font-size: 18px;
+    text-align: center;
+    color: #FAF4C8;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tgl-btn::-webkit-details-marker {
+    display: none;
+}
+
+.tgl-btn:hover {
+    background-color: rgba(53, 227, 82, 0.14);
+}
+
+.tgl[open] {
+    background-color: #35E352;
+    border-color: #FAF4C8;
+}
+
+.tgl[open] .tgl-btn {
+    color: #09040E;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    height: 1180px;
+    overflow: hidden;
+    background-color: rgba(14, 7, 26, 0.96);
+    border: 6px solid #2F2B2F;
+    box-shadow: 0 0 0 3px #AC7BDE, 10px 10px 0 #000000;
+}
+
+.star {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #FAF4C8;
+    z-index: 1;
+    pointer-events: none;
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.star1 { top: 10%; left: 12%; }
+.star2 { top: 22%; left: 45%; animation-delay: -0.6s; }
+.star3 { top: 15%; left: 86%; animation-delay: -1.2s; }
+.star4 { top: 34%; left: 18%; animation-delay: -1.8s; }
+.star5 { top: 38%; left: 80%; animation-delay: -0.9s; }
+.star6 { top: 28%; left: 62%; animation-delay: -2s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.beam {
+    position: absolute;
+    top: -40px;
+    width: 120px;
+    height: 1260px;
+    background: linear-gradient(#AC7BDE, rgba(172, 123, 222, 0));
+    opacity: 0.22;
+    z-index: 1;
+    transform-origin: top center;
+    animation: beam-move 4.5s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.beam1 { left: 10%; }
+.beam2 { left: 45%; animation-delay: -1.5s; }
+.beam3 { right: 10%; animation-delay: -3s; }
+
+@keyframes beam-move {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(18deg); }
+}
+
+.halo {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    margin-left: -320px;
+    border-radius: 50%;
+    border: 12px dashed #AC7BDE;
+    box-shadow: 0 0 35px rgba(172, 123, 222, 0.45), inset 0 0 35px rgba(172, 123, 222, 0.3);
+    z-index: 1;
+    pointer-events: none;
+    animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.disco {
+    position: absolute;
+    top: 95px;
+    left: 50%;
     width: 100px;
     height: 100px;
-    background: url(../assets/logo.png);
-    background-size: 100px 100px;
+    margin-left: -50px;
+    border-radius: 50%;
+    background-color: #D5FDFF;
+    border: 6px dashed #AC7BDE;
+    box-shadow: 0 0 30px rgba(213, 253, 255, 0.6);
+    z-index: 1;
+    pointer-events: none;
+    animation: spin 10s linear infinite;
+}
+
+.ship-box {
+    position: absolute;
+    z-index: 3;
+    animation: float-ship 3s ease-in-out infinite alternate;
+}
+
+.ship-one { top: 80px; left: 6%; }
+.ship-two { top: 190px; left: 24%; animation-delay: -1s; }
+.ship-three { top: 190px; right: 24%; animation-delay: -2s; }
+.ship-four { top: 80px; right: 6%; animation-delay: -0.5s; }
+
+@keyframes float-ship {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-16px); }
+}
+
+.ship {
+    width: 200px;
+    height: 150px;
+    background-image: url("../assets/astro_ship_spritelist.png");
     background-repeat: no-repeat;
+    background-size: 3600px 200px;
+    background-position: 0px -50px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    animation: ship-fly 1.2s steps(8) infinite;
 }
-#astro-ship{
-    width: 192px;
-    height: 192px;
-    background: url(../assets/astro_ship_spritelist.png);
-    background-size: 3456px 192px;
+
+@keyframes ship-fly {
+    from { background-position: 0px -50px; }
+    to { background-position: -1600px -50px; }
+}
+
+@keyframes ship-laser {
+    from { background-position: -1600px -50px; }
+    to { background-position: -3600px -50px; }
+}
+
+.flip {
+    transform: scaleX(-1);
+}
+
+.ship:hover,
+.ship:active {
+    animation: ship-laser 0.9s steps(10) infinite;
+}
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background-color: rgba(9, 4, 14, 0.7);
+    background-image:
+        repeating-linear-gradient(0deg, rgba(53, 227, 82, 0.28) 0px, rgba(53, 227, 82, 0.28) 2px, transparent 2px, transparent 30px),
+        repeating-linear-gradient(90deg, rgba(53, 227, 82, 0.22) 0px, rgba(53, 227, 82, 0.22) 2px, transparent 2px, transparent 60px);
+    border-top: 3px solid rgba(53, 227, 82, 0.6);
+    z-index: 1;
+    pointer-events: none;
+    animation: grid-move 1.6s linear infinite;
+}
+
+@keyframes grid-move {
+    from { background-position: 0px 0px; }
+    to { background-position: 0px 30px; }
+}
+
+.equalizer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0.55;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bar {
+    width: 24px;
+    height: 80px;
+    background-color: #FC3D46;
+    transform-origin: bottom center;
+    animation: bounce 0.9s ease-in-out infinite alternate;
+}
+
+.d1 { animation-duration: 0.7s; animation-delay: -0.2s; }
+.d2 { animation-duration: 0.9s; animation-delay: -0.5s; }
+.d3 { animation-duration: 0.6s; animation-delay: -0.1s; }
+
+@keyframes bounce {
+    from { transform: scaleY(0.15); }
+    to { transform: scaleY(1); }
+}
+
+.girl {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background-image: url("../assets/astro_girl_spritelist.png");
     background-repeat: no-repeat;
-
-    animation: astro-ship-idle;
-    animation-iteration-count: infinite;
-    animation-duration: 2.4s;
-    animation-timing-function: steps(4);
-    animation-delay: 0ms;
-}
-#astro-ship:hover{
-    animation: astro-ship-attack;
-    animation-duration: 400ms;
-    animation-iteration-count: infinite;
-    animation-timing-function: steps(10);
-    animation-delay: 100ms;
-}
-@keyframes astro-girl{
-    from{
-        background-position: 0px 0px;
-    }
-    to{
-        background-position: -4608px 0px;
-    }
-}
-@keyframes astro-ship-idle{
-    from{
-        background-position: 0px 0px;
-    }
-    to{
-        background-position: -768px 0px;
-    }
+    background-size: 13680px 380px;
+    background-position: 0px 0px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    animation: girl-dance 1.3s steps(8) infinite;
 }
 
-@keyframes astro-ship-attack{
-    from{
-        background-position: -1536px 0px;
+@keyframes girl-dance {
+    from { background-position: 0px 0px; }
+    to { background-position: -3040px 0px; }
+}
+
+@keyframes girl-solo {
+    from { background-position: -9120px 0px; }
+    to { background-position: -13680px 0px; }
+}
+
+.girl-main {
+    left: 50%;
+    bottom: 110px;
+    margin-left: -190px;
+    z-index: 4;
+}
+
+.girl-side1 {
+    left: 18%;
+    bottom: 130px;
+    margin-left: -190px;
+    z-index: 3;
+    transform: scale(0.72);
+    transform-origin: bottom center;
+    animation-delay: -0.45s;
+}
+
+.girl-side2 {
+    left: 82%;
+    bottom: 130px;
+    margin-left: -190px;
+    z-index: 3;
+    transform: scale(-0.72, 0.72);
+    transform-origin: bottom center;
+    animation-delay: -0.85s;
+}
+
+.girl:hover,
+.girl:active {
+    animation: girl-solo 1.8s steps(12) infinite;
+}
+
+.sticks {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.stick {
+    position: absolute;
+    bottom: 6px;
+    width: 8px;
+    height: 44px;
+    border-radius: 4px;
+    transform-origin: bottom center;
+    opacity: 0.6;
+    animation: stick-wave 1.1s ease-in-out infinite alternate;
+}
+
+.stick1 { left: 6%; background-color: #35E352; box-shadow: 0 0 10px #35E352; }
+.stick2 { left: 17%; background-color: #22C4C6; box-shadow: 0 0 10px #22C4C6; animation-delay: -0.3s; }
+.stick3 { left: 28%; background-color: #FC3D46; box-shadow: 0 0 10px #FC3D46; animation-delay: -0.6s; }
+.stick4 { left: 39%; background-color: #AC7BDE; box-shadow: 0 0 10px #AC7BDE; animation-delay: -0.2s; }
+.stick5 { left: 60%; background-color: #FC3D46; box-shadow: 0 0 10px #FC3D46; animation-delay: -0.8s; }
+.stick6 { left: 71%; background-color: #35E352; box-shadow: 0 0 10px #35E352; animation-delay: -0.4s; }
+.stick7 { left: 82%; background-color: #22C4C6; box-shadow: 0 0 10px #22C4C6; animation-delay: -0.9s; }
+.stick8 { left: 91%; background-color: #AC7BDE; box-shadow: 0 0 10px #AC7BDE; animation-delay: -0.5s; }
+
+@keyframes stick-wave {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(16deg); }
+}
+
+.tgl-disco[open] ~ .stage .beam {
+    opacity: 0.65;
+    animation-duration: 1.8s;
+}
+
+.tgl-disco[open] ~ .stage .disco {
+    animation: spin 1.5s linear infinite, rainbow 4s linear infinite;
+}
+
+.tgl-disco[open] ~ .stage .halo {
+    animation: spin 6s linear infinite, rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+}
+
+.tgl-disco[open] ~ .stage .stick {
+    opacity: 1;
+    animation-duration: 0.45s;
+}
+
+.tgl-solo[open] ~ .stage .girl-main {
+    animation: girl-solo 1.8s steps(12) infinite;
+}
+
+.tgl-solo[open] ~ .stage .halo {
+    border-color: #FC3D46;
+}
+
+.tgl-turbo[open] ~ .stage .girl {
+    animation-duration: 0.65s;
+}
+
+.tgl-turbo[open] ~ .stage .ship-box {
+    animation-duration: 1.2s;
+}
+
+.tgl-turbo[open] ~ .stage .equalizer {
+    opacity: 1;
+}
+
+.tgl-turbo[open] ~ .stage .bar {
+    animation-duration: 0.28s;
+}
+
+.tgl-turbo[open] ~ .stage .beam {
+    animation-duration: 1.2s;
+}
+
+.lineup-strip {
+    margin-top: 48px;
+    padding: 26px 16px;
+    text-align: center;
+    border-top: 5px solid #35E352;
+    border-bottom: 5px solid #35E352;
+    background-color: rgba(23, 16, 34, 0.7);
+}
+
+.lineup-names {
+    font-size: 30px;
+    color: #FAF4C8;
+}
+
+.lineup-tracks {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #AC7BDE;
+}
+
+.date-block {
+    margin-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 36px;
+    text-align: center;
+}
+
+.date-big {
+    font-size: 130px;
+    line-height: 1;
+    color: #35E352;
+    text-shadow: 6px 6px 0 #971937, 12px 12px 0 #000000;
+}
+
+.place {
+    font-size: 44px;
+    color: #FAF4C8;
+}
+
+.place-sub {
+    margin-top: 6px;
+    font-size: 26px;
+    color: #C4D4F6;
+}
+
+.place-time {
+    margin-top: 12px;
+    font-size: 20px;
+    color: #ADE946;
+}
+
+.ticket-zone {
+    margin-top: 48px;
+    text-align: center;
+}
+
+.ticket {
+    display: flex;
+    text-align: left;
+    background-color: #FAF4C8;
+    color: #09040E;
+    border: 6px solid #2F2B2F;
+    box-shadow: 10px 10px 0 #000000;
+}
+
+.ticket:target {
+    background-color: #ADE946;
+    box-shadow: 0 0 0 6px #35E352, 0 0 45px #35E352;
+}
+
+.ticket-main {
+    flex-grow: 1;
+    padding: 26px;
+}
+
+.ticket-title {
+    font-size: 28px;
+}
+
+.ticket-sub {
+    margin-top: 6px;
+    font-size: 18px;
+}
+
+.ticket-stamp {
+    display: none;
+    margin-top: 16px;
+    font-size: 24px;
+    color: #971937;
+    text-align: center;
+    border: 4px solid #971937;
+    padding: 6px 12px;
+    transform: rotate(-4deg);
+}
+
+.ticket:target .ticket-stamp {
+    display: inline-block;
+}
+
+.ticket-side {
+    width: 190px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(53, 227, 82, 0.25);
+    border-left: 4px dashed #09040E;
+}
+
+.side-top {
+    font-size: 18px;
+}
+
+.price {
+    margin-top: 8px;
+    font-size: 34px;
+}
+
+.barcode {
+    margin-top: 20px;
+    height: 42px;
+    background: repeating-linear-gradient(90deg, #09040E 0px, #09040E 4px, transparent 4px, transparent 8px, #09040E 8px, #09040E 10px, transparent 10px, transparent 15px);
+}
+
+.links-row {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.check-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #35E352;
+    color: #09040E;
+    text-decoration: none;
+    font-size: 20px;
+    border: 4px solid #09040E;
+    box-shadow: 5px 5px 0 #000000;
+}
+
+.check-btn:hover {
+    background-color: #ADE946;
+}
+
+.up-link {
+    font-size: 20px;
+    color: #35E352;
+}
+
+.footer {
+    margin-top: 44px;
+    text-align: center;
+    font-size: 16px;
+    color: #AC7BDE;
+}
+
+@media (max-width: 900px) {
+    .poster {
+        padding: 20px;
+        border-width: 6px;
     }
-    to{
-        background-position: -3456px 0px;
+
+    .kicker {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .title {
+        font-size: 84px;
+        letter-spacing: 2px;
+    }
+
+    .tgl {
+        width: 230px;
+    }
+
+    .stage {
+        height: 980px;
+        border-width: 4px;
+    }
+
+    .beam {
+        height: 1060px;
+    }
+
+    .halo {
+        width: 480px;
+        height: 480px;
+        margin-left: -240px;
+        border-width: 10px;
+    }
+
+    .disco {
+        top: 80px;
+        width: 80px;
+        height: 80px;
+        margin-left: -40px;
+    }
+
+    .ship-one { top: 60px; left: 4%; }
+    .ship-two { top: 165px; left: 23%; }
+    .ship-three { top: 165px; right: 23%; }
+    .ship-four { top: 60px; right: 4%; }
+
+    .girl-main {
+        bottom: 90px;
+    }
+
+    .girl-side1 {
+        left: 16%;
+        bottom: 110px;
+    }
+
+    .girl-side2 {
+        left: 84%;
+        bottom: 110px;
+    }
+
+    .lineup-names {
+        font-size: 24px;
+    }
+
+    .lineup-tracks {
+        font-size: 15px;
+    }
+
+    .date-big {
+        font-size: 92px;
+    }
+
+    .place {
+        font-size: 36px;
     }
 }
 
+@media (max-width: 600px) {
+    .poster {
+        padding: 12px;
+        border-width: 4px;
+    }
 
+    .top-bar {
+        justify-content: center;
+    }
 
+    .fest-badge {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
 
-@media (max-width: 768px){
-    header{
+    .promo-btn {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+
+    .promo-body {
+        right: auto;
+        left: 50%;
+        width: 200px;
+        margin-left: -100px;
+    }
+
+    .title-wrap {
+        margin-top: 24px;
+    }
+
+    .kicker {
+        font-size: 13px;
+        letter-spacing: 0px;
+    }
+
+    .title {
+        font-size: 44px;
+        letter-spacing: 2px;
+        text-shadow: 4px 4px 0 #971937, 8px 8px 0 #000000;
+    }
+
+    .spark-badge {
+        font-size: 19px;
+        padding: 8px 20px;
+    }
+
+    .hero-link {
+        padding: 10px 18px;
+        font-size: 16px;
+    }
+
+    .marquee-inner span {
+        font-size: 18px;
+    }
+
+    .rack-hint {
+        font-size: 14px;
+    }
+
+    .tgl {
         width: 100%;
     }
-}
-@media (max-width: 640px){
-header{
-    grid-template-columns: 96px 96px 96px;
-    grid-template-rows: 96px;
-}
-#astro-girl{
-    width: 96px;
-    height: 96px;
-    background-size: 2304px 96px;
-}
-#logo{
-    width: 50px;
-    height: 50px;
-    background-size: 50px 50px;
-}
-#astro-ship{
-    width: 96px;
-    height: 96px;
-    background-size: 1728px 96px;
-}
-#astro-ship:hover{
-}
-@keyframes astro-girl{
-    from{
-        background-position: 0px 0px;
+
+    .tgl-btn {
+        padding: 12px 8px;
+        font-size: 16px;
     }
-    to{
-        background-position: -2304px 0px;
+
+    .stage {
+        height: 720px;
+        border-width: 4px;
     }
-}
-@keyframes astro-ship-idle{
-    from{
-        background-position: 0px 0px;
+
+    .beam {
+        width: 70px;
+        height: 780px;
     }
-    to{
-        background-position: -384px 0px;
+
+    .beam1 { left: 6%; }
+    .beam2 { left: 42%; }
+    .beam3 { right: 6%; }
+
+    .halo {
+        width: 260px;
+        height: 260px;
+        margin-left: -130px;
+        bottom: 60px;
+        border-width: 8px;
+    }
+
+    .disco {
+        top: 155px;
+        width: 48px;
+        height: 48px;
+        margin-left: -24px;
+        border-width: 4px;
+    }
+
+    .ship-box {
+        top: 44px;
+    }
+
+    .ship-one { left: 4%; }
+    .ship-four { right: 4%; }
+
+    .ship-two,
+    .ship-three {
+        display: none;
+    }
+
+    .ship {
+        width: 120px;
+        height: 90px;
+        background-size: 2160px 120px;
+        animation: ship-fly 1.2s steps(8) infinite;
+    }
+
+    @keyframes ship-fly {
+        from { background-position: 0px -30px; }
+        to { background-position: -960px -30px; }
+    }
+
+    @keyframes ship-laser {
+        from { background-position: -960px -30px; }
+        to { background-position: -2160px -30px; }
+    }
+
+    .floor {
+        height: 110px;
+    }
+
+    .equalizer {
+        height: 50px;
+        gap: 6px;
+    }
+
+    .bar {
+        width: 14px;
+        height: 50px;
+    }
+
+    .girl {
+        width: 168px;
+        height: 168px;
+        background-size: 6048px 168px;
+        animation: girl-dance 1.3s steps(8) infinite;
+    }
+
+    .girl-main,
+    .girl-side1,
+    .girl-side2 {
+        margin-left: -84px;
+    }
+
+    .girl-main {
+        left: 50%;
+        bottom: 60px;
+    }
+
+    .girl-side1 {
+        left: 15%;
+        bottom: 78px;
+        transform: scale(0.66);
+        animation-delay: -0.45s;
+    }
+
+    .girl-side2 {
+        left: 85%;
+        bottom: 78px;
+        transform: scale(-0.66, 0.66);
+        animation-delay: -0.85s;
+    }
+
+    @keyframes girl-dance {
+        from { background-position: 0px 0px; }
+        to { background-position: -1344px 0px; }
+    }
+
+    @keyframes girl-solo {
+        from { background-position: -4032px 0px; }
+        to { background-position: -6048px 0px; }
+    }
+
+    .lineup-strip {
+        margin-top: 36px;
+        padding: 18px 10px;
+    }
+
+    .lineup-names {
+        font-size: 19px;
+    }
+
+    .lineup-tracks {
+        font-size: 13px;
+    }
+
+    .date-block {
+        margin-top: 36px;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .date-big {
+        font-size: 64px;
+    }
+
+    .place {
+        font-size: 30px;
+    }
+
+    .place-sub {
+        font-size: 20px;
+    }
+
+    .place-time {
+        font-size: 15px;
+    }
+
+    .ticket {
+        flex-direction: column;
+        border-width: 4px;
+    }
+
+    .ticket-main {
+        padding: 18px 14px;
+    }
+
+    .ticket-title {
+        font-size: 20px;
+    }
+
+    .ticket-sub {
+        font-size: 15px;
+    }
+
+    .ticket-stamp {
+        font-size: 19px;
+    }
+
+    .ticket-side {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-left: none;
+        border-top: 4px dashed #09040E;
+    }
+
+    .price {
+        margin-top: 0;
+        font-size: 26px;
+    }
+
+    .check-btn {
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+
+    .up-link {
+        font-size: 17px;
     }
 }
 
-@keyframes astro-ship-attack{
-    from{
-        background-position: -768px 0px;
+@media (prefers-reduced-motion: reduce) {
+    .girl, .ship, .ship-box, .beam, .disco, .halo, .bar, .star, .stick, .marquee-inner, .title span, .floor {
+        animation: none;
     }
-    to{
-        background-position: -1728px 0px;
-    }
-}
 }

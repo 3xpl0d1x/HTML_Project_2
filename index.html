@@ -1,27 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get.Fun</title>
+    <title>Звездные биты - конецрты персонажей видеоигр под открытым космосом</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <div id = "body-mask">
-        <header>
-            <div class = "header-container">
-                <div id ="astro-ship"></div>
-            </div>
-            <div class = "header-container">
-                <div id = "logo"></div>
-            </div>
-            <div class = "header-container">
-                <div id = "astro-girl"></div>
-            </div>
+    <main class="poster" id="top">
+        <header class="top-bar">
+            <div class="fest-badge">ФЕСТИВАЛЬ МУЗЫКИ ИГР</div>
+
+            <details class="promo">
+                <summary class="promo-btn">СКИДКА?</summary>
+                <div class="promo-body">
+                    <p class="promo-code">БИТ-19</p>
+                    <p class="promo-text">Назови код на входе</p>
+                </div>
+            </details>
         </header>
-        <main>
-            <div></div>
-        </main>
-    </div>
+
+        <section class="title-wrap">
+            <p class="kicker">БОЛЬШОЙ КОНЦЕРТ ПЕРСОНАЖЕЙ ВИДЕОИГР</p>
+            <h1 class="title">ЗВЁЗДНЫЕ <span>БИТЫ</span></h1>
+
+            <div class="spark-badge">
+                <b>БРАВО!</b>
+                <span class="spark sp1">★</span>
+                <span class="spark sp2">★</span>
+                <span class="spark sp3">★</span>
+                <span class="spark sp4">★</span>
+            </div>
+
+            <div>
+                <a class="hero-link" href="#ticket">КУПИТЬ БИЛЕТ ↓</a>
+            </div>
+        </section>
+
+        <div class="marquee">
+            <div class="marquee-inner">
+                <span>МУЗЫКА ИГР • ЖИВОЙ ЗВУК • КОСМОС • ТАНЦЫ • ПИКСЕЛЬНЫЙ РИТМ • </span>
+                <span>МУЗЫКА ИГР • ЖИВОЙ ЗВУК • КОСМОС • ТАНЦЫ • ПИКСЕЛЬНЫЙ РИТМ • </span>
+            </div>
+        </div>
+
+        <p class="rack-hint">Пульт света: нажимай клавиши и смешивай эффекты. Наведи на корабль — он пустит лазеры</p>
+
+        <section class="scene">
+            <details class="tgl tgl-disco">
+                <summary class="tgl-btn">ДИСКО</summary>
+            </details>
+            <details class="tgl tgl-solo">
+                <summary class="tgl-btn">ПИРУЭТ</summary>
+            </details>
+            <details class="tgl tgl-turbo">
+                <summary class="tgl-btn">ТУРБО</summary>
+            </details>
+
+            <div class="stage">
+                <div class="star star1"></div>
+                <div class="star star2"></div>
+                <div class="star star3"></div>
+                <div class="star star4"></div>
+                <div class="star star5"></div>
+                <div class="star star6"></div>
+
+                <div class="beam beam1"></div>
+                <div class="beam beam2"></div>
+                <div class="beam beam3"></div>
+
+                <div class="halo"></div>
+                <div class="disco"></div>
+
+                <div class="ship-box ship-one" aria-hidden="true">
+                    <div class="ship"></div>
+                </div>
+                <div class="ship-box ship-two" aria-hidden="true">
+                    <div class="ship"></div>
+                </div>
+                <div class="ship-box ship-three" aria-hidden="true">
+                    <div class="ship flip"></div>
+                </div>
+                <div class="ship-box ship-four" aria-hidden="true">
+                    <div class="ship flip"></div>
+                </div>
+
+                <div class="floor"></div>
+
+                <div class="equalizer">
+                    <div class="bar d1"></div>
+                    <div class="bar d2"></div>
+                    <div class="bar d3"></div>
+                    <div class="bar d1"></div>
+                    <div class="bar d2"></div>
+                    <div class="bar d3"></div>
+                    <div class="bar d1"></div>
+                    <div class="bar d2"></div>
+                    <div class="bar d3"></div>
+                    <div class="bar d1"></div>
+                    <div class="bar d2"></div>
+                    <div class="bar d3"></div>
+                </div>
+
+                <div class="girl girl-side1" role="img" aria-label="Танцовщица слева"></div>
+                <div class="girl girl-side2" role="img" aria-label="Танцовщица справа"></div>
+                <div class="girl girl-main" role="img" aria-label="Главная солистка"></div>
+
+                <div class="sticks" aria-hidden="true">
+                    <div class="stick stick1"></div>
+                    <div class="stick stick2"></div>
+                    <div class="stick stick3"></div>
+                    <div class="stick stick4"></div>
+                    <div class="stick stick5"></div>
+                    <div class="stick stick6"></div>
+                    <div class="stick stick7"></div>
+                    <div class="stick stick8"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lineup-strip">
+            <p class="lineup-names">АСТРО АЙДОЛ • КОРАБЛЬ-ДИДЖЕЙ • СЕКРЕТНЫЙ ГОСТЬ</p>
+            <p class="lineup-tracks">В ПРОГРАММЕ: КОСМИЧЕСКАЯ МЕЧТА • ФИОЛЕТОВОЕ ПЛАТЬЕ • АТАКА ДРОНОВ • ФИНАЛЬНЫЙ РАЗГОН</p>
+        </section>
+
+        <section class="date-block">
+            <div class="date-big">19.12</div>
+            <div class="date-info">
+                <p class="place">ОРБИТА-1</p>
+                <p class="place-sub">Большой амфитеатр</p>
+                <p class="place-time">Начало в 19:00 • Вход с 18:00</p>
+            </div>
+        </section>
+
+        <section class="ticket-zone">
+            <div class="ticket" id="ticket">
+                <div class="ticket-main">
+                    <p class="ticket-title">ПРОПУСК НА КОНЦЕРТ</p>
+                    <p class="ticket-sub">19 ДЕКАБРЯ • ОРБИТА-1</p>
+                    <div class="barcode"></div>
+                    <p class="ticket-stamp">БИЛЕТ ПРИНЯТ</p>
+                </div>
+                <div class="ticket-side">
+                    <p class="side-top">1 БИЛЕТ</p>
+                    <p class="price">1500 ₽</p>
+                </div>
+            </div>
+
+            <div class="links-row">
+                <a class="check-btn" href="#ticket">АКТИВИРОВАТЬ БИЛЕТ</a>
+                <a class="up-link" href="#top">↑ НАВЕРХ</a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>ГетФан • Орбитальный фестиваль музыки игр</p>
+        </footer>
+    </main>
 </body>
+
+
+
 </html>
