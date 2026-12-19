@@ -184,6 +184,7 @@ body {
     box-shadow: 5px 5px 0 #000000;
     text-decoration: none;
     font-size: 20px;
+    transition: background-color 0.15s, color 0.15s;
 }
 
 .hero-link:hover {
@@ -234,15 +235,21 @@ body {
 }
 
 .tgl {
-    width: 340px;
+    width: 253px;
     background-color: #171022;
     border: 4px solid #2F2B2F;
     box-shadow: 5px 5px 0 #000000;
+    transition: background-color 0.15s;
 }
 
 .tgl-disco { border-color: #AC7BDE; }
 .tgl-solo { border-color: #FC3D46; }
 .tgl-turbo { border-color: #22C4C6; }
+.tgl-fly { border-color: #35E352; }
+.tgl-confetti { border-color: #ADE946; }
+.tgl-retro { border-color: #FAF4C8; }
+.tgl-bass { border-color: #971937; }
+.tgl-pause { border-color: #C4D4F6; }
 
 .tgl-btn {
     display: block;
@@ -281,6 +288,7 @@ body {
     background-color: rgba(14, 7, 26, 0.96);
     border: 6px solid #2F2B2F;
     box-shadow: 0 0 0 3px #AC7BDE, 10px 10px 0 #000000;
+    transition: filter 0.4s;
 }
 
 .star {
@@ -347,6 +355,11 @@ body {
     to { transform: rotate(360deg); }
 }
 
+@keyframes rainbow {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+}
+
 .disco {
     position: absolute;
     top: 95px;
@@ -359,8 +372,13 @@ body {
     border: 6px dashed #AC7BDE;
     box-shadow: 0 0 30px rgba(213, 253, 255, 0.6);
     z-index: 1;
-    pointer-events: none;
+    cursor: pointer;
     animation: spin 10s linear infinite;
+}
+
+.disco:hover,
+.disco:active {
+    animation: spin 1.2s linear infinite, rainbow 2s linear infinite;
 }
 
 .ship-box {
@@ -377,6 +395,20 @@ body {
 @keyframes float-ship {
     from { transform: translateY(0px); }
     to { transform: translateY(-16px); }
+}
+
+@keyframes fly-path-a {
+    0%, 100% { transform: translate(0px, 0px); }
+    25% { transform: translate(60px, 45px); }
+    50% { transform: translate(110px, -10px); }
+    75% { transform: translate(40px, 60px); }
+}
+
+@keyframes fly-path-b {
+    0%, 100% { transform: translate(0px, 0px); }
+    25% { transform: translate(-60px, 45px); }
+    50% { transform: translate(-110px, -10px); }
+    75% { transform: translate(-40px, 60px); }
 }
 
 .ship {
@@ -548,9 +580,44 @@ body {
 .stick7 { left: 82%; background-color: #22C4C6; box-shadow: 0 0 10px #22C4C6; animation-delay: -0.9s; }
 .stick8 { left: 91%; background-color: #AC7BDE; box-shadow: 0 0 10px #AC7BDE; animation-delay: -0.5s; }
 
+.stick:hover {
+    background-color: #FAF4C8;
+    box-shadow: 0 0 16px #FAF4C8;
+    opacity: 1;
+}
+
 @keyframes stick-wave {
     from { transform: rotate(-16deg); }
     to { transform: rotate(16deg); }
+}
+
+.confetti {
+    display: none;
+    position: absolute;
+    top: -30px;
+    width: 14px;
+    height: 14px;
+    z-index: 6;
+    pointer-events: none;
+    animation: confetti-fall 4.5s linear infinite;
+}
+
+.c1 { left: 4%; background-color: #35E352; animation-delay: -0.4s; }
+.c2 { left: 12%; background-color: #FC3D46; animation-delay: -1.7s; }
+.c3 { left: 20%; background-color: #22C4C6; animation-delay: -3.1s; }
+.c4 { left: 28%; background-color: #AC7BDE; animation-delay: -0.9s; }
+.c5 { left: 36%; background-color: #ADE946; animation-delay: -2.6s; }
+.c6 { left: 44%; background-color: #FAF4C8; animation-delay: -4s; }
+.c7 { left: 52%; background-color: #FC3D46; animation-delay: -0.2s; }
+.c8 { left: 60%; background-color: #22C4C6; animation-delay: -2.1s; }
+.c9 { left: 68%; background-color: #35E352; animation-delay: -3.8s; }
+.c10 { left: 76%; background-color: #AC7BDE; animation-delay: -1.3s; }
+.c11 { left: 84%; background-color: #ADE946; animation-delay: -3.5s; }
+.c12 { left: 92%; background-color: #FAF4C8; animation-delay: -0.7s; }
+
+@keyframes confetti-fall {
+    from { transform: translateY(0px) rotate(0deg); }
+    to { transform: translateY(1250px) rotate(360deg); }
 }
 
 .tgl-disco[open] ~ .stage .beam {
@@ -566,14 +633,19 @@ body {
     animation: spin 6s linear infinite, rainbow 5s linear infinite;
 }
 
-@keyframes rainbow {
-    from { filter: hue-rotate(0deg); }
-    to { filter: hue-rotate(360deg); }
-}
-
 .tgl-disco[open] ~ .stage .stick {
     opacity: 1;
     animation-duration: 0.45s;
+}
+
+.tgl-fly[open] ~ .stage .ship-one,
+.tgl-fly[open] ~ .stage .ship-two {
+    animation: fly-path-a 5s ease-in-out infinite;
+}
+
+.tgl-fly[open] ~ .stage .ship-three,
+.tgl-fly[open] ~ .stage .ship-four {
+    animation: fly-path-b 5s ease-in-out infinite;
 }
 
 .tgl-solo[open] ~ .stage .girl-main {
@@ -604,6 +676,40 @@ body {
     animation-duration: 1.2s;
 }
 
+.tgl-confetti[open] ~ .stage .confetti {
+    display: block;
+}
+
+.tgl-retro[open] ~ .stage {
+    filter: grayscale(1) sepia(0.35);
+}
+
+.tgl-bass[open] ~ .stage {
+    animation: bass-shake 0.22s linear infinite;
+}
+
+@keyframes bass-shake {
+    0%, 100% { transform: translate(0px, 0px); }
+    25% { transform: translate(3px, -2px); }
+    50% { transform: translate(-3px, 2px); }
+    75% { transform: translate(2px, 2px); }
+}
+
+.tgl-pause[open] ~ .stage,
+.tgl-pause[open] ~ .stage .star,
+.tgl-pause[open] ~ .stage .beam,
+.tgl-pause[open] ~ .stage .halo,
+.tgl-pause[open] ~ .stage .disco,
+.tgl-pause[open] ~ .stage .ship-box,
+.tgl-pause[open] ~ .stage .ship,
+.tgl-pause[open] ~ .stage .floor,
+.tgl-pause[open] ~ .stage .bar,
+.tgl-pause[open] ~ .stage .girl,
+.tgl-pause[open] ~ .stage .stick,
+.tgl-pause[open] ~ .stage .confetti {
+    animation-play-state: paused;
+}
+
 .lineup-strip {
     margin-top: 48px;
     padding: 26px 16px;
@@ -632,6 +738,7 @@ body {
     align-items: center;
     gap: 36px;
     text-align: center;
+    cursor: help;
 }
 
 .date-big {
@@ -656,6 +763,19 @@ body {
     margin-top: 12px;
     font-size: 20px;
     color: #ADE946;
+}
+
+.date-secret {
+    width: 100%;
+    font-size: 18px;
+    color: #ADE946;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.date-block:hover .date-secret,
+.date-block:active .date-secret {
+    opacity: 1;
 }
 
 .ticket-zone {
@@ -785,7 +905,7 @@ body {
     }
 
     .tgl {
-        width: 230px;
+        width: 170px;
     }
 
     .stage {
@@ -828,6 +948,10 @@ body {
     .girl-side2 {
         left: 84%;
         bottom: 110px;
+    }
+
+    .confetti {
+        animation-duration: 3.8s;
     }
 
     .lineup-names {
@@ -908,11 +1032,11 @@ body {
     }
 
     .tgl {
-        width: 100%;
+        width: 138px;
     }
 
     .tgl-btn {
-        padding: 12px 8px;
+        padding: 12px 6px;
         font-size: 16px;
     }
 
@@ -975,6 +1099,20 @@ body {
         to { background-position: -2160px -30px; }
     }
 
+    @keyframes fly-path-a {
+        0%, 100% { transform: translate(0px, 0px); }
+        25% { transform: translate(12px, 20px); }
+        50% { transform: translate(20px, -8px); }
+        75% { transform: translate(10px, 26px); }
+    }
+
+    @keyframes fly-path-b {
+        0%, 100% { transform: translate(0px, 0px); }
+        25% { transform: translate(-12px, 20px); }
+        50% { transform: translate(-20px, -8px); }
+        75% { transform: translate(-10px, 26px); }
+    }
+
     .floor {
         height: 110px;
     }
@@ -1031,6 +1169,12 @@ body {
         to { background-position: -6048px 0px; }
     }
 
+    .confetti {
+        width: 10px;
+        height: 10px;
+        animation-duration: 2.8s;
+    }
+
     .lineup-strip {
         margin-top: 36px;
         padding: 18px 10px;
@@ -1063,6 +1207,11 @@ body {
     }
 
     .place-time {
+        font-size: 15px;
+    }
+
+    .date-secret {
+        width: auto;
         font-size: 15px;
     }
 
@@ -1112,7 +1261,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .girl, .ship, .ship-box, .beam, .disco, .halo, .bar, .star, .stick, .marquee-inner, .title span, .floor {
+    .girl, .ship, .ship-box, .beam, .disco, .halo, .bar, .star, .stick, .confetti, .stage, .marquee-inner, .title span, .floor {
         animation: none;
     }
 }
